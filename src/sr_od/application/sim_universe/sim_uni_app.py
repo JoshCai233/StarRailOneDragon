@@ -162,15 +162,17 @@ class SimUniApp(SrApplication):
         work_dir = os_utils.get_work_dir()
         parent_dir = os.path.dirname(work_dir)  # 上一级目录
         march7th_assistant_path = os.path.join(parent_dir, *['March7thAssistant'])
-        script_file = os.path.join(march7th_assistant_path, 'March7thLauncher.exe')
+        script_file = os.path.join(march7th_assistant_path, '"March7th Launcher.exe"')
         if not os.path.exists(march7th_assistant_path):
             return self.round_fail(f'三月七助手目录不存在: {march7th_assistant_path}')
         if not os.path.exists(script_file):
             return self.round_fail(f'三月七助手脚本不存在: {script_file}')
 
         # (前面带一个空格) 运行参数
-        # args: str = ' -e daily'
-        args: str = ' -e divergent'
+        # 货币战争
+        args: str = ' -e currencywarstemp'
+        # 差分宇宙
+        # args: str = ' -e divergenttemp'
 
         # 使用自身的 python 环境链式启动脚本
         script_config = ScriptConfig(
